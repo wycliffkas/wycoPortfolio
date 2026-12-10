@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
 import { CodeWindow } from "./CodeWindow";
 import { AnimatedBackground } from "./AnimatedBackground";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
 export function Home() {
   const handleDownloadResume = () => {
@@ -103,20 +105,37 @@ export function Home() {
               🚀
             </motion.p>
 
-            {/* Button */}
-            <motion.button
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 30px rgba(255, 107, 157, 0.3)"
-              }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleDownloadResume}
-              className="px-8 py-3 bg-gradient-to-r from-[#ff6b9d] to-[#7f5af0] text-white rounded-xl hover:from-[#ff5086] hover:to-[#6a3fd9] transition-all duration-300 shadow-lg shadow-[#ff6b9d]/30">
-              Get Resume
-            </motion.button>
+            {/* Buttons */}
+            <div className="flex flex-wrap items-center gap-4">
+              <motion.a
+                href="https://www.linkedin.com/in/wycliff-kasirye-75ab31237/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.9 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-6 py-3 flex items-center gap-2 border border-[#7f5af0]/40 text-[#7f5af0] rounded-xl bg-[#7f5af0]/10 hover:bg-[#7f5af0]/20 backdrop-blur-sm transition-all duration-300">
+                <FontAwesomeIcon icon={faLinkedin} size="lg" />
+                LinkedIn
+              </motion.a>
+
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.9 }}
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: "0 0 30px rgba(255, 107, 157, 0.3)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleDownloadResume}
+                className="px-8 py-3 bg-gradient-to-r from-[#ff6b9d] to-[#7f5af0] text-white rounded-xl hover:from-[#ff5086] hover:to-[#6a3fd9] transition-all duration-300 shadow-lg shadow-[#ff6b9d]/30">
+                Get Resume
+              </motion.button>
+            </div>
           </motion.div>
 
           {/* Right Side - Code Window */}
